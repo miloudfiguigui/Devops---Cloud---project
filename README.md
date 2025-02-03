@@ -7,9 +7,19 @@ L'application est une application de type doodle like qui offre la possibilité 
 - Faciliter sa configurabilité au déploiement (serveur smtp à utiliser, connexion à l'etherpad, ...)
 - Faciliter sa sécurisation au moment du déploiement
 
-Ces tâches-là sont appelées le niveau 1 du projet dans la suite de ce texte.
+>Voici le [repo de code source](https://github.com/barais/doodlestudent) de cette application. Vous pouvez regarder le code source, le *back* est développé en [quarkus.io](https://quarkus.io/) et le front en [angular](https://angular.io/).
+> <details>
+> <summary>Vidéos de présentation</summary>
+>
+> - [Présentation des fonctionnalités de l'application](#)
+> - [Présentation de l'architecture de l'application]()
+> - [Revue de code de l'application]()
+> - [Compréhension du projet]()
+>
+> </details>
 
-Pour ceux qui veulent aller plus loin, vous pouvez explorer quatre autres pistes/aventures autour du cloud pour cette matière TLC. Ces trois pistes sont indépendantes et une, deux ou les trois de ces pistes peuvent être menées.
+Les tâches 1 à 4 décrivent le minimum à faire pour ce projet.
+Vous devez ensuite choisir au moins deux des aventures proposées pour aller plus loin.
 
 ## Aventures au choix
 
@@ -18,17 +28,15 @@ Pour ceux qui veulent aller plus loin, vous pouvez explorer quatre autres pistes
 - **Aventure 3**: Utiliser K8S comme orchestrateur pour le déploiement de nos containers.
 - **Aventure 4**: Mettre en place un identity provider et/ou une passerelle d'API pour faire de l'accounting sur l'API de l'application.
 
-<details>
-<summary>Vidéos de présentation</summary>
+# Modalités de rendu
 
-- [Présentation des fonctionnalités de l'application](#)
-- [Présentation de l'architecture de l'application]()
-- [Revue de code de l'application]()
-- [Compréhension du projet]()
+Tous les rendus TLC se font à travers le gitlab de l'ISTIC : https://gitlab2.istic.univ-rennes1.fr/
 
-</details>
+Si vous ne l'avez pas déjà fait, créez sur Gitlab ISTIC un groupe nommé `TLC_2025_<votre_nom>_<votre_prenom>` 
 
-Voici le [repo de code source](https://github.com/barais/doodlestudent) de cette application. Vous pouvez regarder le code source, le *back* est développé en [quarkus.io](https://quarkus.io/) et le front en [angular](https://angular.io/).
+Pour chaque TP, vous devrez créer un projet dans ce groupe (il est fortement conseillé de fork le repo du projet en le plaçant dans votre groupe gitlab), nommé `TP<numero>_<votre_nom>_<votre_prenom>` et le projet finale nommé `Projet_<votre_nom>_<votre_prenom>`
+
+Pour chaque TP, vous devrez ajouter votre enseignant en tant que membre du projet avec le rôle de "Reporter" pour permettre la correction.
 
 ## Backlog du projet
 
