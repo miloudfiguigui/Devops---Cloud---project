@@ -138,7 +138,7 @@ En gros, vous allez prendre votre fichier docker-compose, votre fichier de confi
 
 </details>
 
-Vous pouvez maintenant choisir selon vos envies une, deux, trois ou quatre de ces aventures au choix.
+Vous pouvez maintenant choisir au minimum deux de ces 4 aventures :
 
 ### Aventure 1: Déploiement continu à l'aide de gitlabCI et déploiement à l'aide de Docker
 
@@ -187,15 +187,23 @@ Vous pouvez maintenant choisir selon vos envies une, deux, trois ou quatre de ce
 
 </details>
 
-:information_desk_person: Le projet est très/trop ambitieux. Allez-y à votre rythme. Le strict minimum à atteindre est la tâche 4, j'aimerai que vous atteignez la tâche 6 pour un maximum de personnes. Je serai ravi que certains aillent jusque la tâche 7. Ceux qui vont jusque la tâche 8 auront évidemment mon respect éternel et une recommandation de ma part sur [linkedin](https://www.linkedin.com/).
 
 :warning: Il va falloir lire beaucoup de documentation, poser beaucoup de questions, faire des schémas pour comprendre ce que vous êtes en train de faire. Utilisez les tickets github dès que quelque chose ne marche pas comme vous le souhaitez.
 
-## Evaluation
+## Rendu Projet
 
 Pour le rendu, je propose d'utiliser le formulaire suivant: https://forms.gle/NsBtwLK81CtYBDsN7. Comme d'habitude, un petit readme à la racine des différents repos.
 
-J'attends un rendu sur le TP Docker, un petit rendu sur la partie ansible et un rendu sur la partie projet. Cela fera trois notes séparées.
+Pensez bien à ranger votre dépôt git, à mettre des commentaires dans vos fichiers de configuration, à bien documenter vos choix et à expliquer ce que vous avez fait.
+
+Au minimum, il faut avoir dans votre git les rendus pour les tâches 1 à 4.
+- Plusieurs Dockerfile(s) pour le front et le back. Les propositions de Dockerfile _light_ seront mieux évaluées.
+- Un docker-compose pour le déploiement de toute la stack: front, back, etc.
+- Un fichier de configuration nginx pour le front.
+- Explication de la stack accompagnée d'un diagramme.
+
+- Pour chaque aventure choisies, les fichiers de configuration et les scripts nécessaires.
+
 
 ### Date de rendu **27/03 23h59 ferme**
 
