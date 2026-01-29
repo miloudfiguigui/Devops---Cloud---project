@@ -11,9 +11,9 @@ L'application est une application de type doodle like qui offre la possibilité 
 > <details>
 > <summary>Vidéos de présentation</summary>
 >
-> - [Présentation des fonctionnalités de l'application](#)
-> - [Présentation de l'architecture de l'application]()
-> - [Revue de code de l'application]()
+> - [Présentation des fonctionnalités de l'application](https://drive.google.com/drive/folders/1Q6F6YLoS2NtYZgOBf3erz-OVizgxo5Ht)
+> - [Présentation de l'architecture de l'application](https://drive.google.com/drive/folders/1Q6F6YLoS2NtYZgOBf3erz-OVizgxo5Ht)
+> - [Revue de code de l'application](https://drive.google.com/drive/folders/1Q6F6YLoS2NtYZgOBf3erz-OVizgxo5Ht)
 > - [Compréhension du projet]()
 >
 > </details>
