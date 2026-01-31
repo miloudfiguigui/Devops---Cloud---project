@@ -213,9 +213,9 @@ Au minimum, il faut avoir dans votre git les rendus pour les tâches 1 à 4.
 - Pour chaque aventure choisies, les fichiers de configuration et les scripts nécessaires.
 
 
-### Date de rendu **27/03 23h59 ferme**
+### Date de rendu **16/02 23h59 ferme**
 
-Je sais que cela correspond pour certains non-apprentis à une période où vous êtes en stage donc finissez avant le départ en stage. Je corrigerai dans la semaine car les notes sont à renvoyer à Brigitte pour le 1/04 donc pas possible de décaler plus.
+...
 
 ## Other relevant videos
 
