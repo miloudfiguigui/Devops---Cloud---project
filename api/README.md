@@ -1,53 +1,59 @@
-# code-with-quarkus project
+# TLC Demo Application – Backend API (Quarkus)
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+This project is the backend API of the TLC Demo application, developed with **Quarkus**.
+It exposes a REST API consumed by an Angular frontend and relies on several external services.
 
-If you want to learn more about Quarkus, please visit its website: https://quarkus.io/ .
+## Technical stack
 
-## Running the application in dev mode
+- Java 17
+- Quarkus 3.x
+- MySQL (database)
+- Flyway (database migrations)
+- Etherpad (collaborative pad)
+- SMTP (mail service)
+- Docker & Docker Compose
+- Native executable (GraalVM)
 
-You can run your application in dev mode that enables live coding using:
-```shell script
-docker-compose up --detach 
-# Wait the correct start of the docker services and then
-./mvnw compile quarkus:dev
-```
+---
 
-To stop the application and its dependencies, type `ctrl+c` in the bash session and run `docker-compose down`.
+## Architecture overview
 
-## Packaging and running the application
+The application is deployed using Docker Compose and follows a cloud-native architecture:
 
-The application can be packaged using:
-```shell script
-./mvnw package
-```
-It produces the `code-with-quarkus-1.0.0-SNAPSHOT-runner.jar` file in the `/target` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/lib` directory.
-If you want to build an _über-jar_, execute the following command:
-```shell script
-./mvnw clean package -Dquarkus.package.type=uber-jar
-```
+- **Frontend**: Angular application served by nginx
+- **Reverse proxy**: nginx routes `/api` requests to the backend
+- **Backend**: Quarkus REST API (native executable)
+- **Database**: MySQL
+- **External services**: Etherpad and SMTP
 
-The application is now runnable using `java -jar target/code-with-quarkus-1.0.0-SNAPSHOT-runner.jar`.
+The backend is **not exposed directly** and is only reachable through the nginx gateway.
 
-## Creating a native executable
+---
 
-You can create a native executable using: 
-```shell script
+## Running the application with Docker (recommended)
+
+### 1. Build the native executable
+
+The backend is packaged as a native executable to reduce startup time and memory usage.
+
+#```bash
 ./mvnw package -Pnative
-```
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using: 
-```shell script
-./mvnw package -Pnative -Dquarkus.native.container-build=true
-```
+---
+### 2. Start the full stack
 
-You can then execute your native executable with: `./target/code-with-quarkus-1.0.0-SNAPSHOT-runner`
+From the root project directory:
 
-If you want to learn more about building native executables, please consult https://quarkus.io/guides/maven-tooling.html.
+docker compose build
+docker compose up
 
-# RESTEasy JAX-RS
+The application is then available at:
 
-Guide: https://quarkus.io/guides/rest-json
+http://localhost:8080
+
+All API calls are proxied through nginx using the /api path.
 
 
+## For local development without Docker:
+
+./mvnw quarkus:dev
