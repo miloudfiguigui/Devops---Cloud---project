@@ -1,0 +1,107 @@
+---
+- name: Deploy Doodle Application with Docker
+  hosts: local
+  become: false
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+    api_key: "changeit"
+
+  tasks:
+    # Vérifications préalables
+    - name: Check if Docker is installed
+      command: docker --version
+      register: docker_check
+      failed_when: false
+      changed_when: false
+
+    - name: Check if docker-compose is installed
+      command: docker-compose --version
+      register: compose_check
+      failed_when: false
+      changed_when: false
+
+    - name: Fail if Docker is not installed
+      fail:
+        msg: "Docker is not installed. Please install Docker first."
+      when: docker_check.rc != 0
+
+    - name: Fail if docker-compose is not installed
+      fail:
+        msg: "docker-compose is not installed. Please install it first."
+      when: compose_check.rc != 0
+
+    # Création des fichiers
+    - name: Create APIKEY.txt
+      copy:
+        content: "{{ api_key }}"
+        dest: "{{ project_dir }}/APIKEY.txt"
+        mode: '0644'
+
+    - name: Create frontend Dockerfile from template
+      template:
+        src: templates/Dockerfile.j2
+        dest: "{{ project_dir }}/front/Dockerfile"
+        mode: '0644'
+
+    - name: Create nginx.conf from template
+      template:
+        src: templates/nginx.conf.j2
+        dest: "{{ project_dir }}/front/nginx.conf"
+        mode: '0644'
+
+    - name: Create docker-compose.yml from template
+      template:
+        src: templates/docker-compose.yml.j2
+        dest: "{{ project_dir }}/docker-compose.yml"
+        mode: '0644'
+
+    # Compilation du backend
+    - name: Compile backend with Maven
+      shell: ./mvnw clean package -DskipTests
+      args:
+        chdir: "{{ project_dir }}/api"
+      register: maven_build
+
+    - name: Display Maven build output
+      debug:
+        var: maven_build.stdout_lines
+
+    # Arrêt des anciens containers
+    - name: Stop existing containers
+      shell: docker-compose down
+      args:
+        chdir: "{{ project_dir }}"
+      ignore_errors: true
+
+    # Démarrage de l'application
+    - name: Start application with docker-compose
+      shell: docker-compose up -d --build
+      args:
+        chdir: "{{ project_dir }}"
+      register: compose_up
+
+    - name: Wait for services to be ready
+      pause:
+        seconds: 30
+
+    - name: Check running containers
+      shell: docker-compose ps
+      args:
+        chdir: "{{ project_dir }}"
+      register: containers_status
+
+    - name: Display containers status
+      debug:
+        var: containers_status.stdout_lines
+
+    - name: Final message
+      debug:
+        msg: 
+          - "=========================================="
+          - "✅ Deployment completed successfully!"
+          - "=========================================="
+          - "Access your application:"
+          - "  - Frontend: http://localhost"
+          - "  - Backend API: http://localhost:8080"
+          - "  - Etherpad: http://localhost:9001"
+          - "=========================================="
