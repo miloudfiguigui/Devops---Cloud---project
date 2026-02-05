@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: doodle-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tlc
+      MYSQL_USER: tlc
+      MYSQL_PASSWORD: tlc
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - doodle-network
+
+  etherpad:
+    image: etherpad/etherpad:latest
+    container_name: doodle-etherpad
+    environment:
+      AUTHENTICATION_METHOD: "apikey"
+    volumes:
+      - ./APIKEY.txt:/opt/etherpad-lite/APIKEY.txt:ro
+    ports:
+      - "9001:9001"
+    networks:
+      - doodle-network
+
+  mail:
+    image: bytemark/smtp
+    container_name: doodle-mail
+    ports:
+      - "25:25"
+    networks:
+      - doodle-network
+
+  backend:
+    build:
+      context: ./api
+      dockerfile: src/main/docker/Dockerfile.jvm
+    container_name: doodle-backend
+    ports:
+      - "8080:8080"
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: "jdbc:mysql://db:3306/tlc?useSSL=false&serverTimezone=Europe/Paris&allowPublicKeyRetrieval=true"
+      QUARKUS_DATASOURCE_USERNAME: "tlc"
+      QUARKUS_DATASOURCE_PASSWORD: "tlc"
+      QUARKUS_DATASOURCE_DB_KIND: "mysql"
+      QUARKUS_HIBERNATE_ORM_DATABASE_GENERATION: "update"
+      QUARKUS_MAILER_HOST: "mail"
+      QUARKUS_MAILER_PORT: "25"
+      QUARKUS_MAILER_MOCK: "false"
+      DOODLE_USEPAD: "true"
+      DOODLE_INTERNALPADURL: "http://etherpad:9001/"
+      DOODLE_EXTERNALPADURL: "http://localhost:9001/"
+      DOODLE_PADAPIKEY: "changeit"
+      DOODLE_ORGANIZERMAIL: "admin@example.com"
+      DOODLE_TMPFOLDER: "/tmp/excelFiles"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - doodle-network
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: doodle-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - doodle-network
+
+volumes:
+  db_data:
+
+networks:
+  doodle-network:
+    driver: bridge
