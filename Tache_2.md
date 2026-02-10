@@ -54,4 +54,4 @@ Client → http://localhost/api/poll
 
 Date de validation : 2026-02-04
 
-Retour vers le README_Projet : https://gitlab2.istic.univ-rennes1.fr/tlc_2026_camilli_fabrice/projet-camilli/-/blob/91de9f1152e4592d1c22a6264ed01fe7c1cb38c7/0.README_Projet.md
+Retour vers le 0.README_Projet : https://gitlab2.istic.univ-rennes1.fr/tlc_2026_camilli_fabrice/projet-camilli/-/blob/main/0.README_Projet.md
